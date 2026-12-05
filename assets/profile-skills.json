@@ -1,9 +1,13 @@
 {
-  "category": "AI & CLOUD",
+  "category": "ADDITIONAL SKILLS",
   "skills": [
     "Claude Code",
     "Antigravity",
     "Firebase",
-    "Google Gemini API"
+    "Google Gemini API",
+    "TypeScript",
+    "GitHub Actions",
+    "Next.js",
+    "React"
   ]
 }
