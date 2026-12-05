@@ -702,17 +702,12 @@ html.dark #projects a.group > div > div:last-child {
 }
 
 #skills .profile-extra-skills__icon {
-  display: inline-grid;
+  display: block;
   width: 1.4rem;
   height: 1.4rem;
   flex: 0 0 1.4rem;
-  place-items: center;
   border: 0 !important;
-  background: var(--skill-icon-color) !important;
-  box-shadow: none !important;
-  color: #fff !important;
-  font: 700 0.58rem/1 var(--font-mono);
-  letter-spacing: -0.04em;
+  object-fit: contain;
 }
 
 html.dark .profile-extra,
@@ -751,8 +746,11 @@ html.dark .profile-extra-skills__tag {
 }
 
 html.dark #skills .profile-extra-skills__icon {
-  background: var(--skill-icon-color) !important;
-  color: #fff !important;
+  background: transparent !important;
+}
+
+html.dark #skills .profile-extra-skills__icon[src$="google-gemini.svg"] {
+  filter: invert(1);
 }
 
 @media (max-width: 760px) {

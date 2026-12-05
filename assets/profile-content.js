@@ -31,30 +31,34 @@ const makeProjectCard = ({ title, description, url, stack }) => {
   return card;
 };
 
-const skillIconLabels = {
-  "Claude Code": ["CC", "#d97757"],
-  Antigravity: ["AG", "#7856d9"],
-  "Google Gemini API": ["✦", "#4285f4"],
-  "AI Agent Skills Development": ["AI", "#8b5cf6"],
-  TypeScript: ["TS", "#3178c6"],
-  React: ["⚛", "#149eca"],
-  "Next.js": ["N", "#111111"],
-  "Node.js": ["JS", "#43853d"],
-  PHP: ["php", "#777bb4"],
-  Firebase: ["F", "#f0a000"],
-  "GitHub Actions": ["▶", "#6e40c9"],
-  "Third-Party API Integration": ["API", "#168cff"],
-  "Responsive Web Design": ["RWD", "#138a68"],
-  "UI/UX Design": ["UI", "#e45691"],
-  Playwright: ["PW", "#2ead68"],
+const skillIconFiles = {
+  "Claude Code": "claude.svg",
+  Antigravity: "antigravity.svg",
+  "Google Gemini API": "google-gemini.svg",
+  "AI Agent Skills Development": "ai-agent.svg",
+  TypeScript: "typescript.svg",
+  React: "react.svg",
+  "Next.js": "nextjs.svg",
+  "Node.js": "nodejs.svg",
+  PHP: "php.svg",
+  Firebase: "firebase.svg",
+  "GitHub Actions": "github-actions.svg",
+  "Third-Party API Integration": "api-integration.svg",
+  "Responsive Web Design": "responsive-design.svg",
+  "UI/UX Design": "figma.svg",
+  Playwright: "playwright.svg",
 };
 
 const makeSkillTag = (skill) => {
-  const [label, color] = skillIconLabels[skill] ?? [skill.slice(0, 2).toUpperCase(), "#666666"];
+  const iconFile = skillIconFiles[skill];
+  if (!iconFile) throw new Error(`Missing icon mapping for profile skill: ${skill}`);
+
   const tag = createElement("span", "profile-extra-skills__tag");
-  const icon = createElement("span", "profile-extra-skills__icon", label);
+  const icon = createElement("img", "profile-extra-skills__icon");
+  icon.src = `/assets/skill-icons/${iconFile}`;
+  icon.alt = "";
   icon.setAttribute("aria-hidden", "true");
-  icon.style.setProperty("--skill-icon-color", color);
+  icon.decoding = "async";
   tag.append(icon, document.createTextNode(skill));
   return tag;
 };
