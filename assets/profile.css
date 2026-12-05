@@ -1,0 +1,362 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: #f5f6fa;
+}
+
+#root > div {
+  background: #f5f6fa !important;
+  color: #141827;
+}
+
+html.dark body,
+html.dark #root > div {
+  background: #090b12 !important;
+  color: #f4f6fb;
+}
+
+#root header {
+  padding: 0.9rem 1.5rem !important;
+  background: rgb(248 249 252 / 82%) !important;
+  border-color: rgb(20 24 39 / 8%) !important;
+  box-shadow: 0 8px 30px rgb(20 24 39 / 5%) !important;
+  backdrop-filter: blur(20px);
+}
+
+html.dark #root header {
+  background: rgb(9 11 18 / 78%) !important;
+  border-color: rgb(255 255 255 / 9%) !important;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 18%) !important;
+}
+
+#root header > div {
+  max-width: 78rem;
+}
+
+#root header span,
+#root footer span {
+  color: #7667f5 !important;
+  letter-spacing: -0.06em;
+}
+
+#root header nav a {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+#root header nav a:hover {
+  background: rgb(118 103 245 / 10%);
+  color: #6758e8 !important;
+}
+
+#about {
+  height: auto !important;
+  min-height: 100svh;
+  padding: 8rem max(6vw, 1.5rem) 5rem !important;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #090b12 !important;
+  background-image:
+    radial-gradient(ellipse at 75% 48%, rgb(87 75 220 / 25%), transparent 37%),
+    linear-gradient(115deg, #090b12 0%, #111322 55%, #17152c 100%) !important;
+}
+
+#about::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  content: "";
+  mask-image: linear-gradient(to right, black, transparent 75%);
+}
+
+#about::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: max(8vw, 2rem);
+  width: clamp(17rem, 34vw, 31rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  background: url("/assets/avatar-DhNejYCm.png") center / cover;
+  box-shadow: 0 0 0 1.2rem rgb(255 255 255 / 3%), 0 0 100px rgb(118 103 245 / 28%);
+  content: "";
+  transform: translateY(-45%);
+}
+
+#about > div:first-child {
+  z-index: 0;
+  background: linear-gradient(90deg, rgb(9 11 18 / 75%), transparent 78%) !important;
+}
+
+#about > div:nth-child(2) {
+  width: min(100%, 42rem);
+  z-index: 2;
+}
+
+#about h1 {
+  max-width: 11ch;
+  margin-bottom: 1rem !important;
+  font-size: clamp(3.5rem, 8vw, 7rem) !important;
+  line-height: 0.98;
+  letter-spacing: -0.075em !important;
+}
+
+#about h1::before {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: #a9a0ff;
+  content: "HELLO, I'M";
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+#about h1 + p {
+  color: #a9a0ff !important;
+  font-size: clamp(1.2rem, 2vw, 1.65rem) !important;
+}
+
+#about h1 + p + p {
+  color: #c4c6d1 !important;
+  font-size: 1.05rem !important;
+}
+
+#about a {
+  border-radius: 999px !important;
+  padding: 0.9rem 1.5rem !important;
+}
+
+#about a:first-child {
+  background: #8173ff !important;
+  color: #fff !important;
+  box-shadow: 0 10px 32px rgb(118 103 245 / 28%);
+}
+
+#about a:first-child:hover {
+  background: #6d5ef0 !important;
+  transform: translateY(-2px);
+}
+
+#about a:last-child {
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: rgb(255 255 255 / 7%) !important;
+  color: #fff !important;
+}
+
+#skills,
+#contact {
+  background: #f5f6fa !important;
+}
+
+html.dark #skills,
+html.dark #contact {
+  background: #090b12 !important;
+}
+
+#skills > div,
+#projects > div,
+#contact > div {
+  max-width: 78rem !important;
+  margin-inline: auto;
+}
+
+#skills h2,
+#projects h2,
+#contact h2 {
+  margin-bottom: 2rem !important;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+#skills h3 {
+  margin-bottom: 0.8rem !important;
+  color: #7568ee !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.16em !important;
+}
+
+#skills span span {
+  color: #7568ee;
+}
+
+#skills span {
+  border-color: rgb(118 103 245 / 13%) !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 16px rgb(20 24 39 / 5%) !important;
+}
+
+html.dark #skills span {
+  border-color: rgb(255 255 255 / 10%) !important;
+  background: #141724 !important;
+  color: #e2e4ee !important;
+  box-shadow: none !important;
+}
+
+#projects {
+  background: linear-gradient(145deg, #0d101c, #15172a 70%, #1a1730) !important;
+  color: #f4f6fb;
+}
+
+#projects h2 {
+  color: #f4f6fb !important;
+}
+
+#projects > div > div > div {
+  gap: 1.25rem !important;
+  padding-block: 0.75rem 2rem !important;
+}
+
+#projects a.group {
+  width: 20rem !important;
+  border: 1px solid rgb(255 255 255 / 10%) !important;
+  border-radius: 1.25rem !important;
+  background: rgb(255 255 255 / 5%) !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+#projects a.group:hover {
+  border-color: rgb(169 160 255 / 55%) !important;
+  box-shadow: 0 20px 46px rgb(0 0 0 / 35%), 0 0 24px rgb(118 103 245 / 16%) !important;
+  transform: translateY(-6px) !important;
+}
+
+#projects a.group > div > div:first-child {
+  height: 12rem !important;
+  background: radial-gradient(circle at 50% 30%, #292849, #11131d 68%) !important;
+}
+
+#projects a.group > div > div:last-child {
+  min-height: 9.5rem;
+  background: transparent !important;
+}
+
+#projects a.group h3 {
+  font-size: 1rem;
+}
+
+#projects a.group p {
+  color: #a6a9b8 !important;
+}
+
+#projects button {
+  border-color: rgb(255 255 255 / 15%) !important;
+  background: #7568ee !important;
+  opacity: 1 !important;
+}
+
+#contact {
+  padding-top: 7rem !important;
+  padding-bottom: 7rem !important;
+}
+
+#contact h2 {
+  margin-bottom: 0.8rem !important;
+}
+
+#contact > div > div:first-child p {
+  color: #696d7d !important;
+}
+
+html.dark #contact > div > div:first-child p {
+  color: #a6a9b8 !important;
+}
+
+#contact a.group {
+  border: 1px solid rgb(118 103 245 / 13%) !important;
+  border-radius: 1.25rem !important;
+  background: #fff !important;
+  box-shadow: 0 10px 28px rgb(20 24 39 / 5%);
+}
+
+html.dark #contact a.group {
+  border-color: rgb(255 255 255 / 10%) !important;
+  background: #141724 !important;
+  box-shadow: none;
+}
+
+#contact a.group:hover {
+  border-color: rgb(118 103 245 / 45%) !important;
+}
+
+#root footer {
+  border-color: rgb(20 24 39 / 8%) !important;
+  background: #eef0f6 !important;
+}
+
+html.dark #root footer {
+  border-color: rgb(255 255 255 / 8%) !important;
+  background: #0d0f18 !important;
+}
+
+@media (max-width: 760px) {
+  #root header {
+    padding-inline: 1rem !important;
+  }
+
+  #about {
+    min-height: 90svh;
+    padding: 7rem 1.25rem 4rem !important;
+  }
+
+  #about::after {
+    top: auto;
+    right: -3rem;
+    bottom: -3rem;
+    width: min(62vw, 20rem);
+    opacity: 0.35;
+    transform: none;
+  }
+
+  #about > div:nth-child(2) {
+    margin-bottom: 2rem;
+  }
+
+  #about h1 {
+    font-size: clamp(3.25rem, 14vw, 5rem) !important;
+  }
+
+  #skills,
+  #projects,
+  #contact {
+    padding-inline: 1.25rem !important;
+  }
+
+  #projects > div > div > div {
+    margin-inline: -1.25rem !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  #projects a.group {
+    width: min(78vw, 20rem) !important;
+  }
+
+  #contact > div > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  #contact a.group {
+    padding: 1.1rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
