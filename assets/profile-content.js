@@ -55,6 +55,14 @@ focusGrid.append(
 focusInner.append(focusGrid);
 focusSection.append(focusInner);
 
+const addedSkills = createElement("div", "profile-extra-skills");
+addedSkills.append(createElement("h3", "", "AI & CLOUD"));
+const addedSkillsList = createElement("div", "profile-extra-skills__list");
+["Claude Code", "Antigravity", "Firebase"].forEach((skill) => {
+  addedSkillsList.append(createElement("span", "profile-extra-skills__tag", skill));
+});
+addedSkills.append(addedSkillsList);
+
 const workSection = createElement("section", "profile-extra profile-extra--work");
 workSection.id = "selected-work";
 workSection.setAttribute("aria-labelledby", "selected-work-title");
@@ -99,6 +107,11 @@ const ensureProfileContent = () => {
   const skills = document.querySelector("#skills");
   const projects = document.querySelector("#projects");
   if (!main || !skills || !projects) return;
+
+  const skillsGroups = skills.querySelector(".space-y-8");
+  if (skillsGroups && addedSkills.parentElement !== skillsGroups) {
+    skillsGroups.append(addedSkills);
+  }
 
   if (focusSection.parentElement !== main || focusSection.nextElementSibling !== skills) {
     skills.before(focusSection);
