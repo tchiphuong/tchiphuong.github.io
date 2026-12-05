@@ -690,12 +690,24 @@ html.dark #projects a.group > div > div:last-child {
 }
 
 .profile-extra-skills__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   padding: 0.5rem 0.9rem;
   border: 1px solid #c8c8c8;
   background: #fafaf8;
   box-shadow: 2px 2px 0 #e5e5e5;
   color: #333;
   font-size: 0.85rem;
+}
+
+#skills .profile-extra-skills__icon {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: 0 0 1.4rem;
+  border: 0 !important;
+  object-fit: contain;
 }
 
 html.dark .profile-extra,
@@ -731,6 +743,14 @@ html.dark .profile-extra-skills__tag {
   background: #202020;
   color: #f1f1f1;
   box-shadow: none;
+}
+
+html.dark #skills .profile-extra-skills__icon {
+  background: transparent !important;
+}
+
+html.dark #skills .profile-extra-skills__icon[src$="google-gemini.svg"] {
+  filter: invert(1);
 }
 
 @media (max-width: 760px) {

@@ -31,6 +31,38 @@ const makeProjectCard = ({ title, description, url, stack }) => {
   return card;
 };
 
+const skillIconFiles = {
+  "Claude Code": "claude.svg",
+  Antigravity: "antigravity.svg",
+  "Google Gemini API": "google-gemini.svg",
+  "AI Agent Skills Development": "ai-agent.svg",
+  TypeScript: "typescript.svg",
+  React: "react.svg",
+  "Next.js": "nextjs.svg",
+  "Node.js": "nodejs.svg",
+  PHP: "php.svg",
+  Firebase: "firebase.svg",
+  "GitHub Actions": "github-actions.svg",
+  "Third-Party API Integration": "api-integration.svg",
+  "Responsive Web Design": "responsive-design.svg",
+  "UI/UX Design": "figma.svg",
+  Playwright: "playwright.svg",
+};
+
+const makeSkillTag = (skill) => {
+  const iconFile = skillIconFiles[skill];
+  if (!iconFile) throw new Error(`Missing icon mapping for profile skill: ${skill}`);
+
+  const tag = createElement("span", "profile-extra-skills__tag");
+  const icon = createElement("img", "profile-extra-skills__icon");
+  icon.src = `/assets/skill-icons/${iconFile}`;
+  icon.alt = "";
+  icon.setAttribute("aria-hidden", "true");
+  icon.decoding = "async";
+  tag.append(icon, document.createTextNode(skill));
+  return tag;
+};
+
 const focusSection = createElement("section", "profile-extra");
 focusSection.id = "focus";
 focusSection.setAttribute("aria-labelledby", "focus-title");
@@ -76,9 +108,7 @@ const loadAddedSkills = async () => {
   }
 
   addedSkillsHeading.textContent = data.category;
-  addedSkillsList.replaceChildren(
-    ...data.skills.map((skill) => createElement("span", "profile-extra-skills__tag", skill)),
-  );
+  addedSkillsList.replaceChildren(...data.skills.map(makeSkillTag));
 };
 
 loadAddedSkills().catch((error) => {

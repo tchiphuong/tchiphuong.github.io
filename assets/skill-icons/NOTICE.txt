@@ -1,0 +1,10 @@
+Brand logos are trademarks of their respective owners.
+
+Devicon logos are from https://github.com/devicons/devicon and are covered by
+the MIT License in this directory.
+
+The Google Gemini logo is from https://github.com/simple-icons/simple-icons
+and is released under CC0-1.0.
+
+ai-agent.svg, api-integration.svg, and responsive-design.svg are original
+generic icons created for this profile.
