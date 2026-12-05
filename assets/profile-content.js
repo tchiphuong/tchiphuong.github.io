@@ -56,12 +56,34 @@ focusInner.append(focusGrid);
 focusSection.append(focusInner);
 
 const addedSkills = createElement("div", "profile-extra-skills");
-addedSkills.append(createElement("h3", "", "AI & CLOUD"));
+const addedSkillsHeading = createElement("h3", "", "");
 const addedSkillsList = createElement("div", "profile-extra-skills__list");
-["Claude Code", "Antigravity", "Firebase"].forEach((skill) => {
-  addedSkillsList.append(createElement("span", "profile-extra-skills__tag", skill));
+addedSkills.append(addedSkillsHeading, addedSkillsList);
+
+const loadAddedSkills = async () => {
+  const response = await fetch("/assets/profile-skills.json");
+  if (!response.ok) {
+    throw new Error(`Could not load profile skills: ${response.status}`);
+  }
+
+  const data = await response.json();
+  if (
+    typeof data.category !== "string" ||
+    !Array.isArray(data.skills) ||
+    !data.skills.every((skill) => typeof skill === "string")
+  ) {
+    throw new TypeError("Profile skills JSON must include a category and a string array of skills.");
+  }
+
+  addedSkillsHeading.textContent = data.category;
+  addedSkillsList.replaceChildren(
+    ...data.skills.map((skill) => createElement("span", "profile-extra-skills__tag", skill)),
+  );
+};
+
+loadAddedSkills().catch((error) => {
+  console.error("Failed to load profile skills.", error);
 });
-addedSkills.append(addedSkillsList);
 
 const workSection = createElement("section", "profile-extra profile-extra--work");
 workSection.id = "selected-work";
