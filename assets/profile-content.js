@@ -55,6 +55,36 @@ focusGrid.append(
 focusInner.append(focusGrid);
 focusSection.append(focusInner);
 
+const addedSkills = createElement("div", "profile-extra-skills");
+const addedSkillsHeading = createElement("h3", "", "");
+const addedSkillsList = createElement("div", "profile-extra-skills__list");
+addedSkills.append(addedSkillsHeading, addedSkillsList);
+
+const loadAddedSkills = async () => {
+  const response = await fetch("/assets/profile-skills.json");
+  if (!response.ok) {
+    throw new Error(`Could not load profile skills: ${response.status}`);
+  }
+
+  const data = await response.json();
+  if (
+    typeof data.category !== "string" ||
+    !Array.isArray(data.skills) ||
+    !data.skills.every((skill) => typeof skill === "string")
+  ) {
+    throw new TypeError("Profile skills JSON must include a category and a string array of skills.");
+  }
+
+  addedSkillsHeading.textContent = data.category;
+  addedSkillsList.replaceChildren(
+    ...data.skills.map((skill) => createElement("span", "profile-extra-skills__tag", skill)),
+  );
+};
+
+loadAddedSkills().catch((error) => {
+  console.error("Failed to load profile skills.", error);
+});
+
 const workSection = createElement("section", "profile-extra profile-extra--work");
 workSection.id = "selected-work";
 workSection.setAttribute("aria-labelledby", "selected-work-title");
@@ -99,6 +129,11 @@ const ensureProfileContent = () => {
   const skills = document.querySelector("#skills");
   const projects = document.querySelector("#projects");
   if (!main || !skills || !projects) return;
+
+  const skillsGroups = skills.querySelector(".space-y-8");
+  if (skillsGroups && addedSkills.parentElement !== skillsGroups) {
+    skillsGroups.append(addedSkills);
+  }
 
   if (focusSection.parentElement !== main || focusSection.nextElementSibling !== skills) {
     skills.before(focusSection);
