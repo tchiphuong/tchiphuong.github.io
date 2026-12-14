@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06142d"/><stop offset=".52" stop-color="#0d3760"/><stop offset="1" stop-color="#03101d"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#e4ffff"/><stop offset=".55" stop-color="#73d9f5"/><stop offset="1" stop-color="#2878ae"/></radialGradient>
+ <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#75f2dc"/><stop offset="1" stop-color="#12577a"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="930" cy="170" r="150" fill="#54c9ef" opacity=".24" filter="url(#glow)"/>
+<circle cx="930" cy="170" r="122" fill="url(#moon)"/>
+<path d="M0 400 Q170 330 300 420 T600 390 T900 420 T1200 370 V630 H0Z" fill="#061b2d"/>
+<g fill="#0b3045" stroke="#3cc8d4" stroke-opacity=".35" stroke-width="3">
+ <path d="M85 630 140 270 205 630Z"/><path d="M250 630 340 330 420 630Z"/><path d="M700 630 770 300 840 630Z"/><path d="M1010 630 1090 260 1175 630Z"/>
+</g>
+<g fill="none" stroke="#6cebdc" stroke-width="5" opacity=".8">
+ <path d="M130 630 Q145 480 95 365 M130 530 Q205 490 220 410 M130 570 Q55 520 45 450"/>
+ <path d="M1070 630 Q1040 460 1110 340 M1070 535 Q990 490 970 420 M1070 565 Q1145 510 1160 430"/>
+</g>
+<g fill="url(#leaf)" opacity=".95">
+ <ellipse cx="96" cy="365" rx="18" ry="52" transform="rotate(-38 96 365)"/><ellipse cx="220" cy="410" rx="18" ry="52" transform="rotate(48 220 410)"/><ellipse cx="45" cy="450" rx="16" ry="48" transform="rotate(-55 45 450)"/>
+ <ellipse cx="1110" cy="340" rx="18" ry="54" transform="rotate(38 1110 340)"/><ellipse cx="970" cy="420" rx="18" ry="52" transform="rotate(-48 970 420)"/><ellipse cx="1160" cy="430" rx="16" ry="48" transform="rotate(55 1160 430)"/>
+</g>
+<g fill="#65f4ef" opacity=".9"><circle cx="150" cy="480" r="7"/><circle cx="185" cy="455" r="5"/><circle cx="1025" cy="470" r="7"/><circle cx="1085" cy="440" r="5"/><circle cx="550" cy="530" r="4"/><circle cx="620" cy="490" r="5"/></g>
+<g fill="#dffcff" opacity=".8"><circle cx="80" cy="90" r="2"/><circle cx="240" cy="160" r="2"/><circle cx="490" cy="80" r="2"/><circle cx="700" cy="140" r="2"/><circle cx="1120" cy="70" r="2"/><circle cx="820" cy="320" r="2"/></g>
+<text x="72" y="112" fill="#7de8f4" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="8">THE WORLD OF PANDORA</text>
+<text x="68" y="220" fill="#f0fbff" font-family="Arial,sans-serif" font-size="86" font-weight="800" letter-spacing="-3">AVATAR</text>
+<text x="72" y="292" fill="#73e6ed" font-family="Arial,sans-serif" font-size="55" font-weight="700" letter-spacing="5">UNIVERSE</text>
+<path d="M74 326 H430" stroke="#6de4ed" stroke-width="3" opacity=".8"/>
+<text x="74" y="370" fill="#d1eaf7" font-family="Arial,sans-serif" font-size="25">PANDORA TIMELINE</text>
+<text x="74" y="410" fill="#a9c8dc" font-family="Arial,sans-serif" font-size="18">Films · Comics · Games · Stories</text>
+</svg>
